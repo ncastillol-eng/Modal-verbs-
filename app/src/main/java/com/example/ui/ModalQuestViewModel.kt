@@ -96,7 +96,7 @@ class ModalQuestViewModel(
                 if (firestoreError == null && error is CancellationException) throw error
                 val rootError = firestoreError ?: error
                 Log.w(TAG, "Error observing chat messages", rootError)
-                emit(UiState.Error(rootError.localizedMessage ?: "No se pudo cargar las conversaciones"))
+                emit(UiState.Error(rootError.localizedMessage ?: "No se pudieron cargar las conversaciones"))
             }
             .stateIn(
                 scope = viewModelScope,
@@ -155,12 +155,14 @@ class ModalQuestViewModel(
     }
 
     fun completeUnit(unitId: String, correctCount: Int) {
-        val xpEarned = (correctCount.coerceAtLeast(1) * 15L) + 20L
+        val unit = ModalCurriculum.unitFor(unitId) ?: return
+        if (correctCount !in 0..unit.challenges.size) return
+        val xpEarned = com.example.model.lessonXp(correctCount)
         viewModelScope.launch {
             val result = repository.recordChallengeProgress(
                 unitId = unitId,
                 xpEarned = xpEarned,
-                challengesCompleted = correctCount.toLong().coerceAtLeast(1L)
+                challengesCompleted = correctCount.toLong()
             )
             if (result.isSuccess) {
                 _actionBanner.value = "¡Unidad completada! +$xpEarned XP ganados"
