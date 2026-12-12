@@ -1,0 +1,168 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() <= 128 &&
+             data.displayName is string &&
+             data.displayName.size() >= 1 &&
+             data.displayName.size() <= 80 &&
+             data.avatarEmoji is string &&
+             data.avatarEmoji.size() >= 1 &&
+             data.avatarEmoji.size() <= 16 &&
+             data.xp is int &&
+             data.xp >= 0 &&
+             data.xp <= 1000000 &&
+             data.completedUnitIds is list &&
+             data.completedUnitIds.size() <= 20 &&
+             (data.completedUnitIds.size() == 0 || data.completedUnitIds[0] is string) &&
+             data.completedChallengeCount is int &&
+             data.completedChallengeCount >= 0 &&
+             data.completedChallengeCount <= 100000 &&
+             data.bestPronunciationAvg is int &&
+             data.bestPronunciationAvg >= 0 &&
+             data.bestPronunciationAvg <= 100 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidPronunciationAttempt(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() <= 128 &&
+             data.modalVerb is string &&
+             data.modalVerb.size() >= 1 &&
+             data.modalVerb.size() <= 30 &&
+             data.targetPhrase is string &&
+             data.targetPhrase.size() >= 1 &&
+             data.targetPhrase.size() <= 200 &&
+             data.spokenTranscript is string &&
+             data.spokenTranscript.size() >= 1 &&
+             data.spokenTranscript.size() <= 200 &&
+             data.score is int &&
+             data.score >= 0 &&
+             data.score <= 100 &&
+             data.feedbackSummary is string &&
+             data.feedbackSummary.size() >= 1 &&
+             data.feedbackSummary.size() <= 800 &&
+             data.phoneticTip is string &&
+             data.phoneticTip.size() <= 300 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time;
+    }
+
+    function isValidChatMessage(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.userId.size() <= 128 &&
+             data.characterId is string &&
+             data.characterId in ['maya', 'coach_should', 'cap_must', 'sir_would'] &&
+             data.sender is string &&
+             data.sender in ['user', 'ai'] &&
+             data.text is string &&
+             data.text.size() >= 1 &&
+             data.text.size() <= 2500 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'avatarEmoji', 'xp',
+                         'completedUnitIds', 'completedChallengeCount',
+                         'bestPronunciationAvg', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'avatarEmoji', 'xp',
+                         'completedUnitIds', 'completedChallengeCount',
+                         'bestPronunciationAvg', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'avatarEmoji', 'xp',
+                         'completedUnitIds', 'completedChallengeCount',
+                         'bestPronunciationAvg', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /pronunciationAttempts/{attemptId} {
+        allow get: if isOwner(userId) && isValidId(attemptId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(attemptId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'modalVerb', 'targetPhrase',
+                           'spokenTranscript', 'score', 'feedbackSummary',
+                           'phoneticTip', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'modalVerb', 'targetPhrase',
+                           'spokenTranscript', 'score', 'feedbackSummary',
+                           'phoneticTip', 'createdAt'
+                         ]) &&
+                         isValidPronunciationAttempt(incoming());
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(attemptId);
+      }
+
+      match /chatMessages/{messageId} {
+        allow get: if isOwner(userId) && isValidId(messageId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(messageId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'characterId', 'sender', 'text', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'characterId', 'sender', 'text', 'createdAt'
+                         ]) &&
+                         isValidChatMessage(incoming());
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(messageId);
+      }
+    }
+  }
+}

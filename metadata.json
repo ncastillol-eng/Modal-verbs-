@@ -1,0 +1,6 @@
+{
+  "name": "ModalQuest",
+  "description": "Módulo interactivo con IA para aprender modal verbs, practicar pronunciación y conversar con personajes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

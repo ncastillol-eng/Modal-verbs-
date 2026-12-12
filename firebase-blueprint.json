@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, XP, completed modal units, and pronunciation summary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name."
+        },
+        "avatarEmoji": {
+          "type": "string",
+          "description": "Selected emoji avatar."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total accumulated experience points."
+        },
+        "completedUnitIds": {
+          "type": "array",
+          "description": "Identifiers of completed modal verb units."
+        },
+        "completedChallengeCount": {
+          "type": "integer",
+          "description": "Number of completed interactive challenges."
+        },
+        "bestPronunciationAvg": {
+          "type": "integer",
+          "description": "Average or best pronunciation score (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "avatarEmoji",
+        "xp",
+        "completedUnitIds",
+        "completedChallengeCount",
+        "bestPronunciationAvg",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PronunciationAttempt": {
+      "title": "PronunciationAttempt",
+      "description": "AI-evaluated pronunciation attempt for a modal verb sentence.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID."
+        },
+        "modalVerb": {
+          "type": "string",
+          "description": "Target modal verb practiced."
+        },
+        "targetPhrase": {
+          "type": "string",
+          "description": "English target sentence."
+        },
+        "spokenTranscript": {
+          "type": "string",
+          "description": "Recognized spoken transcript."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Pronunciation accuracy score from 0 to 100."
+        },
+        "feedbackSummary": {
+          "type": "string",
+          "description": "AI feedback in Spanish."
+        },
+        "phoneticTip": {
+          "type": "string",
+          "description": "Focused phonetic tip."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the attempt (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "modalVerb",
+        "targetPhrase",
+        "spokenTranscript",
+        "score",
+        "feedbackSummary",
+        "phoneticTip",
+        "createdAt"
+      ]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Message in an AI roleplay conversation with a modal verb character.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated user UID."
+        },
+        "characterId": {
+          "type": "string",
+          "enum": ["maya", "coach_should", "cap_must", "sir_would"],
+          "description": "AI character identifier."
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["user", "ai"],
+          "description": "Message sender role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when message was stored (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "characterId",
+        "sender",
+        "text",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Learner profile and modal verb learning progress."
+    },
+    "/users/{userId}/pronunciationAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/PronunciationAttempt" },
+      "description": "User-scoped pronunciation evaluations."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "User-scoped AI character conversation history."
+    }
+  }
+}
