@@ -61,6 +61,8 @@ import androidx.compose.ui.unit.sp
 import com.example.model.ModalCurriculum
 import com.example.model.ModalExample
 import com.example.model.ModalUnit
+import com.example.model.lessonXp
+import androidx.compose.runtime.saveable.rememberSaveable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,11 +76,11 @@ fun LessonScreen(
     val character = remember(unit.characterId) { ModalCurriculum.characterFor(unit.characterId) }
     val accent = Color(unit.accentHex)
 
-    var quizMode by remember { mutableStateOf(false) }
-    var currentIndex by remember { mutableIntStateOf(0) }
-    var selectedOption by remember { mutableStateOf<String?>(null) }
-    var correctCount by remember { mutableIntStateOf(0) }
-    var finished by remember { mutableStateOf(false) }
+    var quizMode by rememberSaveable(unit.id) { mutableStateOf(false) }
+    var currentIndex by rememberSaveable(unit.id) { mutableIntStateOf(0) }
+    var selectedOption by rememberSaveable(unit.id) { mutableStateOf<String?>(null) }
+    var correctCount by rememberSaveable(unit.id) { mutableIntStateOf(0) }
+    var finished by rememberSaveable(unit.id) { mutableStateOf(false) }
 
     BackHandler {
         if (quizMode && !finished) {
@@ -253,7 +255,7 @@ fun LessonScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         val displayedSentence = if (isAnswered) {
-                            challenge.sentenceWithBlank.replace("____", selectedOption.orEmpty())
+                            challenge.fullEnglish
                         } else {
                             challenge.sentenceWithBlank
                         }
@@ -348,7 +350,7 @@ fun LessonScreen(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = challenge.explanationSpanish,
+                                text = if (isCorrect) challenge.explanationSpanish else "Respuesta correcta: ${challenge.correctOption}. ${challenge.explanationSpanish}",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = Color(0xFF1E293B)
                             )
@@ -384,7 +386,7 @@ fun LessonScreen(
                 }
             }
         } else {
-            val xpEarned = (correctCount.coerceAtLeast(1) * 15) + 20
+            val xpEarned = lessonXp(correctCount)
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -415,7 +417,7 @@ fun LessonScreen(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Lograste $correctCount de ${unit.challenges.size} respuestas correctas y sumaste +$xpEarned XP a tu perfil.",
+                    text = "Lograste $correctCount de ${unit.challenges.size} respuestas correctas y obtuviste $xpEarned XP.",
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
