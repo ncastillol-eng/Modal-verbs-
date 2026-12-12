@@ -96,7 +96,7 @@ object ModalCurriculum {
             characterId = "maya",
             modalTags = listOf("can", "could", "may", "might"),
             grammarRuleTitle = "La Regla de Oro de los Modales",
-            grammarExplanation = "Los verbos modales nunca cambian con he/she/it (sin -s) y van seguidos directamente del verbo en su forma base (sin 'to').",
+            grammarExplanation = "Can, could, may y might no cambian con he/she/it (sin -s) y van seguidos directamente del verbo en su forma base (sin 'to').",
             goldenFormula = "Sujeto + can / could / might + verbo base",
             accentHex = 0xFF4F46E5,
             examples = listOf(
@@ -124,18 +124,18 @@ object ModalCurriculum {
                     id = "c1",
                     promptSpanish = "Elige la forma correcta para expresar habilidad presente:",
                     sentenceWithBlank = "Sofia ____ play the piano brilliantly.",
-                    options = listOf("can", "cans", "can to"),
+                    options = listOf("cans", "can", "can to"),
                     correctOption = "can",
-                    explanationSpanish = "¡Exacto! Los modales nunca llevan '-s' ni 'to' antes del verbo principal.",
+                    explanationSpanish = "Con 'Sofia' usamos 'can' sin -s y después 'play' sin 'to'.",
                     fullEnglish = "Sofia can play the piano brilliantly."
                 ),
                 ModalChallenge(
                     id = "c2",
                     promptSpanish = "Completa con habilidad en el pasado:",
                     sentenceWithBlank = "When I was a child, I ____ run very fast.",
-                    options = listOf("could", "may", "might"),
+                    options = listOf("may", "might", "could"),
                     correctOption = "could",
-                    explanationSpanish = "¡Muy bien! 'Could' expresa una habilidad general que tenías en el pasado.",
+                    explanationSpanish = "'Could' expresa una habilidad general que tenías en el pasado.",
                     fullEnglish = "When I was a child, I could run very fast."
                 ),
                 ModalChallenge(
@@ -144,16 +144,16 @@ object ModalCurriculum {
                     sentenceWithBlank = "Take a jacket; it ____ get cold tonight.",
                     options = listOf("might", "mustn't", "cans"),
                     correctOption = "might",
-                    explanationSpanish = "¡Genial! 'Might' indica que algo es posible, aunque no seguro.",
+                    explanationSpanish = "'Might' indica que algo es posible, aunque no seguro.",
                     fullEnglish = "Take a jacket; it might get cold tonight."
                 ),
                 ModalChallenge(
                     id = "c4",
                     promptSpanish = "Pide permiso de forma educada en clase:",
                     sentenceWithBlank = "____ I open the window, please?",
-                    options = listOf("May", "Must", "Will to"),
+                    options = listOf("Must", "Will to", "May"),
                     correctOption = "May",
-                    explanationSpanish = "¡Perfecto! 'May I...?' es una forma muy cortés y natural de pedir permiso.",
+                    explanationSpanish = "'May I...?' es una forma muy cortés y natural de pedir permiso.",
                     fullEnglish = "May I open the window, please?"
                 ),
             )
@@ -195,34 +195,34 @@ object ModalCurriculum {
                     sentenceWithBlank = "You ____ review your notes before bed.",
                     options = listOf("should", "should to", "mustn't"),
                     correctOption = "should",
-                    explanationSpanish = "¡Correcto! 'Should' va directo con el verbo base 'review'.",
+                    explanationSpanish = "'Should' va directo con el verbo base 'review'.",
                     fullEnglish = "You should review your notes before bed."
                 ),
                 ModalChallenge(
                     id = "s2",
                     promptSpanish = "Aconseja evitar usar el teléfono muy tarde:",
                     sentenceWithBlank = "You ____ look at screens right before sleeping.",
-                    options = listOf("shouldn't", "ought", "couldn't to"),
+                    options = listOf("ought", "shouldn't", "couldn't to"),
                     correctOption = "shouldn't",
-                    explanationSpanish = "¡Así es! 'Shouldn't' da un consejo amable sobre algo que no conviene.",
+                    explanationSpanish = "'Shouldn't' da un consejo amable sobre algo que no conviene.",
                     fullEnglish = "You shouldn't look at screens right before sleeping."
                 ),
                 ModalChallenge(
                     id = "s3",
                     promptSpanish = "Elige el sinónimo formal que SÍ usa 'to':",
                     sentenceWithBlank = "They ____ to apologize for being late.",
-                    options = listOf("ought", "should", "must"),
+                    options = listOf("should", "must", "ought"),
                     correctOption = "ought",
-                    explanationSpanish = "¡Excelente! 'Ought to' es la excepción especial que lleva 'to'.",
+                    explanationSpanish = "'Ought to' es la excepción especial que lleva 'to'.",
                     fullEnglish = "They ought to apologize for being late."
                 ),
                 ModalChallenge(
                     id = "s4",
                     promptSpanish = "Advertencia práctica si está por salir el autobús:",
                     sentenceWithBlank = "We ____ hurry or we will miss the bus!",
-                    options = listOf("had better", "may to", "ought"),
+                    options = listOf("may to", "had better", "ought"),
                     correctOption = "had better",
-                    explanationSpanish = "¡Muy bien! 'Had better' da un consejo urgente con consecuencia clara.",
+                    explanationSpanish = "'Had better' da un consejo urgente con consecuencia clara.",
                     fullEnglish = "We had better hurry or we will miss the bus!"
                 ),
             )
@@ -262,9 +262,9 @@ object ModalCurriculum {
                     id = "m1",
                     promptSpanish = "Indica una prohibición estricta en el museo:",
                     sentenceWithBlank = "Visitors ____ take flash photos of the paintings.",
-                    options = listOf("mustn't", "don't have to", "might"),
+                    options = listOf("don't have to", "might", "mustn't"),
                     correctOption = "mustn't",
-                    explanationSpanish = "¡Exacto! Para prohibiciones claras usamos 'mustn't'.",
+                    explanationSpanish = "Para prohibiciones claras usamos 'mustn't'.",
                     fullEnglish = "Visitors mustn't take flash photos of the paintings."
                 ),
                 ModalChallenge(
@@ -273,16 +273,16 @@ object ModalCurriculum {
                     sentenceWithBlank = "It's Sunday, so I ____ wake up at 6 a.m.",
                     options = listOf("don't have to", "mustn't", "must to"),
                     correctOption = "don't have to",
-                    explanationSpanish = "¡Perfecto! 'Don't have to' expresa ausencia de obligación.",
+                    explanationSpanish = "'Don't have to' expresa ausencia de obligación.",
                     fullEnglish = "It's Sunday, so I don't have to wake up at 6 a.m."
                 ),
                 ModalChallenge(
                     id = "m3",
                     promptSpanish = "Regla obligatoria para abordar un vuelo internacional:",
                     sentenceWithBlank = "You ____ show your passport at security.",
-                    options = listOf("must", "musts", "could to"),
+                    options = listOf("musts", "must", "could to"),
                     correctOption = "must",
-                    explanationSpanish = "¡Muy bien! 'Must' expresa obligación fuerte y directa.",
+                    explanationSpanish = "'Must' expresa obligación fuerte y directa.",
                     fullEnglish = "You must show your passport at security."
                 ),
                 ModalChallenge(
@@ -291,7 +291,7 @@ object ModalCurriculum {
                     sentenceWithBlank = "Marco ____ wear a uniform at his new job.",
                     options = listOf("has to", "have to", "musts"),
                     correctOption = "has to",
-                    explanationSpanish = "¡Genial! Con 'he/she', 'have to' sí cambia a 'has to'.",
+                    explanationSpanish = "Con 'he/she', 'have to' sí cambia a 'has to'.",
                     fullEnglish = "Marco has to wear a uniform at his new job."
                 ),
             )
@@ -303,7 +303,7 @@ object ModalCurriculum {
             characterId = "sir_would",
             modalTags = listOf("would", "could you", "will", "shall"),
             grammarRuleTitle = "Suena Natural y Educado",
-            grammarExplanation = "En inglés, pedir cosas con 'Would you like...?' o 'Could you...?' suena mucho más amable y natural que usar solo imperativos.",
+            grammarExplanation = "Usa 'Would you like...?' para ofrecer algo y 'Could you...?' para pedir un favor con cortesía.",
             goldenFormula = "Would / Could + sujeto + verbo base...?",
             accentHex = 0xFF7C3AED,
             examples = listOf(
@@ -331,9 +331,9 @@ object ModalCurriculum {
                     id = "w1",
                     promptSpanish = "Ofrece amablemente un café a un invitado:",
                     sentenceWithBlank = "____ you like a cup of fresh coffee?",
-                    options = listOf("Would", "Must", "Shouldn't"),
+                    options = listOf("Must", "Would", "Shouldn't"),
                     correctOption = "Would",
-                    explanationSpanish = "¡Elegante y natural! 'Would you like...?' es la fórmula estrella de cortesía.",
+                    explanationSpanish = "'Would you like...?' es la fórmula estrella de cortesía.",
                     fullEnglish = "Would you like a cup of fresh coffee?"
                 ),
                 ModalChallenge(
@@ -342,25 +342,25 @@ object ModalCurriculum {
                     sentenceWithBlank = "____ you help me carry these books, please?",
                     options = listOf("Could", "Shall", "Mustn't"),
                     correctOption = "Could",
-                    explanationSpanish = "¡Muy bien! 'Could you...?' suena mucho más cordial que una orden.",
+                    explanationSpanish = "'Could you...?' suena mucho más cordial que una orden.",
                     fullEnglish = "Could you help me carry these books, please?"
                 ),
                 ModalChallenge(
                     id = "w3",
                     promptSpanish = "Propón una actividad juntos con 'we':",
                     sentenceWithBlank = "____ we practice our pronunciation together?",
-                    options = listOf("Shall", "Would to", "Musts"),
+                    options = listOf("Would to", "Musts", "Shall"),
                     correctOption = "Shall",
-                    explanationSpanish = "¡Correcto! 'Shall we...?' es ideal para hacer propuestas amables.",
+                    explanationSpanish = "'Shall we...?' es ideal para hacer propuestas amables.",
                     fullEnglish = "Shall we practice our pronunciation together?"
                 ),
                 ModalChallenge(
                     id = "w4",
                     promptSpanish = "Promesa rápida o decisión espontánea de ayudar:",
                     sentenceWithBlank = "Don't worry, I ____ send you the notes right now!",
-                    options = listOf("will", "ought", "could to"),
+                    options = listOf("ought", "will", "could to"),
                     correctOption = "will",
-                    explanationSpanish = "¡Excelente! Usamos 'will' para ofertas espontáneas y promesas.",
+                    explanationSpanish = "Usamos 'will' para ofertas espontáneas y promesas.",
                     fullEnglish = "Don't worry, I will send you the notes right now!"
                 ),
             )
@@ -430,3 +430,6 @@ object ModalCurriculum {
     fun unitFor(id: String): ModalUnit? =
         units.firstOrNull { it.id == id }
 }
+
+// Completion bonus plus points for actual correct answers.
+internal fun lessonXp(correctCount: Int): Long = 20L + 15L * correctCount
